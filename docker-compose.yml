@@ -1,0 +1,25 @@
+version: "3.9"
+
+services:
+  dashboard:
+    build: .
+    container_name: superstore_dashboard
+    ports:
+      - "8050:8050"
+    volumes:
+      # mount raw data in so the pipeline can read it
+      - ./data/raw:/app/data/raw:ro
+      # persist the database and visuals outside the container
+      - ./superstore.db:/app/superstore.db
+      - ./data/visuals:/app/data/visuals
+      - ./logs:/app/logs
+    env_file:
+      - .env
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://localhost:8050')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s

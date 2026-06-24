@@ -1,0 +1,15 @@
+pandas==2.2.2
+numpy==1.26.4
+matplotlib==3.9.0
+seaborn==0.13.2
+sqlalchemy==2.0.30
+scipy==1.13.1
+openpyxl==3.1.2
+jupyter==1.0.0
+ipykernel==6.29.4
+dash==2.17.1
+plotly==5.22.0
+gunicorn==22.0.0
+python-dotenv==1.0.1
+pytest==8.2.2
+dash-bootstrap-components==1.6.0
